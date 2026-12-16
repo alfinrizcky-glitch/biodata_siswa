@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biodata Sekolah | SMK Banjar Asri</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #edf5ff;
+  --white: #ffffff;
+  --blue: #2563eb;
+  --dark: #12315a;
+  --muted: #647b99;
+  --line: #d8e7f8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg,#e7f2ff,#fff,#dcecff);
+  color: var(--dark);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  min-height: 100vh;
+}
+
+.wadah {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 18px 50px;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(120deg,#1d4ed8,#60a5fa,#dbeafe);
+  padding: 35px 28px;
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 10px 30px #2563eb25;
+}
+
+header h1 {
+  font-size: 27px;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+header p {
+  margin: 0;
+  opacity: .9;
+  font-size: 14px;
+}
+
+/* LOGIN */
+.login {
+  max-width: 420px;
+  margin: 45px auto;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #2563eb18;
+}
+
+.login h2 { margin-top: 0; }
+
+.login input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+
+.btn {
+  border: none;
+  padding: 11px 17px;
+  border-radius: 10px;
+  background: linear-gradient(120deg,#1d4ed8,#60a5fa);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover { opacity: .9; }
+
+.btn-keluar {
+  background: #e8f1ff;
+  color: #1d4ed8;
+}
+
+/* NAVIGASI */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 18px;
+}
+
+.nav button {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--dark);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav button.aktif {
+  background: #2563eb;
+  color: white;
+}
+
+/* KONTROL */
+.kontrol {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0 12px;
+}
+
+.kontrol input, .kontrol select {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+  color: var(--dark);
+}
+
+.kontrol input { flex: 1 1 220px; }
+.kontrol select { flex: 0 1 180px; }
+
+.jumlah {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* KARTU */
+.daftar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+  gap: 18px;
+}
+
+.kartu {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #2563eb10;
+  transition: .25s;
+}
+
+.kartu:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #2563eb20;
+}
+
+.pita {
+  height: 65px;
+  background: linear-gradient(120deg,#1d4ed8,#60a5fa,#bfdbfe);
+}
+
+.isi {
+  padding: 0 17px 18px;
+  text-align: center;
+}
+
+.foto {
+  width: 82px;
+  height: 82px;
+  margin: -41px auto 10px;
+  border: 4px solid white;
+  border-radius: 50%;
+  background: #dbeafe;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nama {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.identitas {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 5px 0 14px;
+}
+
+.rincian {
+  text-align: left;
+  margin: 0;
+  font-size: 13px;
+}
+
+.rincian div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rincian dt { color: var(--muted); }
+
+.rincian dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pesan {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  background: white;
+  border-radius: 14px;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+#aplikasi { display: none; }
+
+.akun {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media(max-width:550px) {
+  header { padding: 25px 20px; }
+  header h1 { font-size: 22px; }
+  .nav button { flex: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wadah">
+
+<header>
+  <h1>BIODATA SEKOLAH</h1>
+  <p>SMK Banjar Asri | Sistem Informasi Data Siswa dan Guru</p>
+</header>
+
+<!-- LOGIN -->
+<section class="login" id="halamanLogin">
+  <h2>Login Pengguna</h2>
+  <p>Silakan login untuk melihat data sekolah.</p>
+
+  <form id="formLogin">
+    <input id="email" type="email"
+      placeholder="Alamat email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button class="btn" type="submit" style="width:100%">
+      Login
+    </button>
+  </form>
+
+  <p class="status" id="pesanLogin"></p>
+</section>
+
+<!-- APLIKASI -->
+<main id="aplikasi">
+
+  <div class="akun">
+    <span id="akunEmail"></span>
+    <button class="btn btn-keluar" id="logout">
+      Keluar
+    </button>
+  </div>
+
+  <nav class="nav">
+    <button class="aktif" id="btnSiswa">
+      Data Siswa
+    </button>
+    <button id="btnGuru">
+      Data Guru
+    </button>
+  </nav>
+
+  <h2 id="judul">Data Siswa</h2>
+  <p id="deskripsi">Daftar biodata seluruh siswa SMK Banjar Asri.</p>
+
+  <div class="kontrol">
+    <input
+      id="cari"
+      type="search"
+      placeholder="Cari nama, NIS atau NIP..."
+    >
+
+    <select id="filterKelas">
+      <option value="">Semua kelas</option>
+    </select>
+  </div>
+
+  <p class="jumlah" id="jumlah"></p>
+
+  <section class="daftar" id="daftar"></section>
+
+</main>
+
+<footer>
+  © 2026 SMK Banjar Asri | Sistem Informasi Sekolah
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+<script>
+// =================================
+// KONFIGURASI SUPABASE
+// =================================
+
+const SUPABASE_URL =
+"https://wvvmhxeuhyeqeqqwphlf.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2dm1oeGV1aHllcWVxcXdwaGxmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4NzkwMjksImV4cCI6MjEwNzQ1NTAyOX0.3MFSSagPm2fJ8YJ5vp3pEzzPcGOQ3_MZvr-mTf1HEA";
+
+const db = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+// =================================
+// ELEMENT HTML
+// =================================
+
+const loginPage = document.getElementById("halamanLogin");
+const aplikasi = document.getElementById("aplikasi");
+const daftar = document.getElementById("daftar");
+const jumlah = document.getElementById("jumlah");
+const cari = document.getElementById("cari");
+const filterKelas = document.getElementById("filterKelas");
+
+let jenisData = "siswa";
+let semuaData = [];
+
+// =================================
+// LOGIN
+// =================================
+
+document.getElementById("formLogin")
+.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const pesan = document.getElementById("pesanLogin");
+  pesan.textContent = "Sedang login...";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  });
+
+  if (error) {
+    pesan.textContent = "Login gagal: " + error.message;
+  }
+});
+
+// =================================
+// CEK SESSION
+// =================================
+
+async function cekLogin() {
+  const { data: { session } } = await db.auth.getSession();
+
+  if (session) {
+    tampilkanAplikasi(session);
+  } else {
+    loginPage.style.display = "block";
+    aplikasi.style.display = "none";
+  }
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    tampilkanAplikasi(session);
+  }
+
+  if (event === "SIGNED_OUT") {
+    loginPage.style.display = "block";
+    aplikasi.style.display = "none";
+    semuaData = [];
+    daftar.replaceChildren();
+  }
+});
+
+function tampilkanAplikasi(session) {
+  loginPage.style.display = "none";
+  aplikasi.style.display = "block";
+
+  document.getElementById("akunEmail").textContent =
+    "Login sebagai: " + session.user.email;
+
+  muatData();
+}
+
+// =================================
+// LOGOUT
+// =================================
+
+document.getElementById("logout")
+.addEventListener("click", async () => {
+  const { error } = await db.auth.signOut();
+
+  if (error) alert(error.message);
+});
+
+// =================================
+// MUAT DATA
+// =================================
+
+async function muatData() {
+  tampilkanPesan("Memuat data...");
+
+  let hasil;
+
+  if (jenisData === "siswa") {
+    hasil = await db
+      .from("siswa")
+      .select("nis,nama,kelas,jenis_kelamin,tanggal_lahir,alamat,foto_url")
+      .order("nama");
+  } else {
+    hasil = await db
+      .from("guru")
+      .select("nip,nama,jenis_kelamin,mata_pelajaran,jabatan,email,foto_url")
+      .order("nama");
+  }
+
+  if (hasil.error) {
+    console.error(hasil.error);
+    tampilkanPesan("Gagal memuat data: " + hasil.error.message);
+    return;
+  }
+
+  semuaData = hasil.data || [];
+
+  isiFilter();
+  tampilkanData();
+}
+
+// =================================
+// TAMPILKAN DATA
+// =================================
+
+function tampilkanData() {
+  const keyword = cari.value.trim().toLowerCase();
+  const kelas = filterKelas.value;
+
+  const hasil = semuaData.filter(s => {
+    const cocokKelas =
+      jenisData !== "siswa" || !kelas || s.kelas === kelas;
+
+    const identitas = jenisData === "siswa" ? s.nis : s.nip;
+
+    const cocokCari =
+      (s.nama || "").toLowerCase().includes(keyword) ||
+      String(identitas || "").toLowerCase().includes(keyword);
+
+    return cocokKelas && cocokCari;
+  });
+
+  jumlah.textContent =
+    hasil.length + " dari " + semuaData.length + " data";
+
+  daftar.replaceChildren();
+
+  if (!hasil.length) {
+    tampilkanPesan(
+      semuaData.length
+      ? "Data tidak ditemukan."
+      : "Belum ada data. Silakan tambahkan melalui Supabase Table Editor."
+    );
+    return;
+  }
+
+  hasil.forEach(item => {
+    daftar.appendChild(buatKartu(item));
+  });
+}
+
+// =================================
+// BUAT KARTU
+// =================================
+
+function buatKartu(s) {
+  const kartu = el("article", "kartu");
+  kartu.appendChild(el("div", "pita"));
+
+  const isi = el("div", "isi");
+  const foto = el("div", "foto");
+
+  if (s.foto_url) {
+    const img = document.createElement("img");
+    img.src = s.foto_url;
+    img.alt = "Foto profil";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      foto.replaceChildren();
+      foto.textContent = inisial(s.nama);
+    };
+
+    foto.appendChild(img);
+  } else {
+    foto.textContent = inisial(s.nama);
+  }
+
+  isi.appendChild(foto);
+  isi.appendChild(el("h3", "nama", s.nama));
+
+  const nomor = jenisData === "siswa"
+    ? "NIS " + s.nis
+    : "NIP " + (s.nip || "-");
+
+  isi.appendChild(el("p", "identitas", nomor));
+
+  const rincian = el("dl", "rincian");
+
+  if (jenisData === "siswa") {
+    tambahBaris(rincian, "Kelas", s.kelas);
+    tambahBaris(rincian, "Jenis kelamin", s.jenis_kelamin);
+    tambahBaris(rincian, "Tanggal lahir", formatTanggal(s.tanggal_lahir));
+    tambahBaris(rincian, "Alamat", s.alamat);
+  } else {
+    tambahBaris(rincian, "Jenis kelamin", s.jenis_kelamin);
+    tambahBaris(rincian, "Mata pelajaran", s.mata_pelajaran);
+    tambahBaris(rincian, "Jabatan", s.jabatan);
+    tambahBaris(rincian, "Email", s.email);
+  }
+
+  isi.appendChild(rincian);
+  kartu.appendChild(isi);
+
+  return kartu;
+}
+
+// =================================
+// FUNGSI BANTUAN
+// =================================
+
+function el(tag, kelas, teks) {
+  const e = document.createElement(tag);
+
+  if (kelas) e.className = kelas;
+  if (teks !== undefined && teks !== null) {
+    e.textContent = teks;
+  }
+
+  return e;
+}
+
+function tambahBaris(dl, label, nilai) {
+  if (!nilai) return;
+
+  const baris = el("div");
+  baris.appendChild(el("dt", "", label));
+  baris.appendChild(el("dd", "", nilai));
+  dl.appendChild(baris);
+}
+
+function inisial(nama = "") {
+  return nama.split(" ")
+    .filter(Boolean)
+    .slice(0,2)
+    .map(k => k[0].toUpperCase())
+    .join("");
+}
+
+function formatTanggal(tanggal) {
+  if (!tanggal) return "";
+
+  return new Date(tanggal + "T00:00:00")
+    .toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+function tampilkanPesan(teks) {
+  daftar.replaceChildren(
+    el("p", "pesan", teks)
+  );
+}
+
+// =================================
+// FILTER KELAS
+// =================================
+
+function isiFilter() {
+  filterKelas.replaceChildren();
+
+  const opsiAwal = el("option", "", "Semua kelas");
+  opsiAwal.value = "";
+  filterKelas.appendChild(opsiAwal);
+
+  if (jenisData === "siswa") {
+    const kelas = [
+      ...new Set(
+        semuaData.map(s => s.kelas).filter(Boolean)
+      )
+    ].sort();
+
+    kelas.forEach(k => {
+      const opsi = el("option", "", k);
+      opsi.value = k;
+      filterKelas.appendChild(opsi);
+    });
+
+    filterKelas.style.display = "block";
+  } else {
+    filterKelas.style.display = "none";
+  }
+}
+
+// =================================
+// PINDAH MENU
+// =================================
+
+function gantiMenu(jenis) {
+  jenisData = jenis;
+
+  cari.value = "";
+  filterKelas.value = "";
+
+  document.getElementById("btnSiswa")
+    .classList.toggle("aktif", jenis === "siswa");
+
+  document.getElementById("btnGuru")
+    .classList.toggle("aktif", jenis === "guru");
+
+  document.getElementById("judul").textContent =
+    jenis === "siswa" ? "Data Siswa" : "Data Guru";
+
+  document.getElementById("deskripsi").textContent =
+    jenis === "siswa"
+    ? "Daftar biodata seluruh siswa SMK Banjar Asri."
+    : "Daftar biodata seluruh guru SMK Banjar Asri.";
+
+  muatData();
+}
+
+document.getElementById("btnSiswa")
+.addEventListener("click", () => gantiMenu("siswa"));
+
+document.getElementById("btnGuru")
+.addEventListener("click", () => gantiMenu("guru"));
+
+// =================================
+// PENCARIAN
+// =================================
+
+cari.addEventListener("input", tampilkanData);
+filterKelas.addEventListener("change", tampilkanData);
+
+// MULAI
+cekLogin();
+
+</script>
+</body>
+</html>
